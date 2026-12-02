@@ -31,7 +31,7 @@ public class Game(IBoardPrinter boardPrinter, IInputReader inputReader)
 
             snake.MoveTo(nextHead);
             boardPrinter.Print(board.GenerateNextFrame(snake.GetPositions()));
-            Thread.Sleep(400);
+            //Thread.Sleep(400);
         }
     }
 

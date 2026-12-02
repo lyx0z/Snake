@@ -6,11 +6,11 @@ public class InputReader : IInputReader
 {
     public Direction ReadDirection(Direction currentDirection)
     {
-        throw new NotImplementedException();
+        return Direction.Right;
     }
 
     public bool ReadKeyGameOver()
     {
-        throw new NotImplementedException();
+        return false;
     }
 }

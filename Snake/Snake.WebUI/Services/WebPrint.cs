@@ -1,10 +1,11 @@
 using Snake.Core;
+using Snake.WebUI.Components.Pages;
 
 namespace Snake.WebUI.Services;
 
-public class WebPrint : IBoardPrinter
+public class WebPrint(Home home) : IBoardPrinter
 {
-    private string[,] Colors { get; set; } = new string[0, 0];
+    public string[,] Colors  = new string[0, 0];
 
     public void Print(Cell[,] board)
     {
@@ -19,6 +20,8 @@ public class WebPrint : IBoardPrinter
         }
 
         Colors = nextColors;
+        home.HomeStateHasChanged();
+
     }
 
     private static string ChooseColor(Cell cell) =>
