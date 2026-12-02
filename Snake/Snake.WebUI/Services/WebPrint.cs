@@ -27,9 +27,9 @@ public class WebPrint(Home home) : IBoardPrinter
     private static string ChooseColor(Cell cell) =>
         cell switch
         {
-            Cell.Snake => "color:MediumSeaGreen;",
-            Cell.Apple => "color:Tomato;",
-            Cell.Empty => "color:LightGray;",
+            Cell.Snake => "MediumSeaGreen",
+            Cell.Apple => "Tomato",
+            Cell.Empty => "LightGray",
             _ => throw new ArgumentOutOfRangeException(nameof(cell), cell, null),
         };
 
