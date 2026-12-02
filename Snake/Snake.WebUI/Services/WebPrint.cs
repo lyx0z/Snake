@@ -20,7 +20,7 @@ public class WebPrint(Home home) : IBoardPrinter
         }
 
         Colors = nextColors;
-        home.HomeStateHasChanged();
+        home.NotifyBoardChanged();
 
     }
 

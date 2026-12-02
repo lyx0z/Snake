@@ -16,10 +16,9 @@ public class Game(IBoardPrinter boardPrinter, IInputReader inputReader)
         board = new Board(snake.GetPositions());
         direction = Direction.Right;
 
-        timer = new Timer(200);
+        timer = new Timer(400);
         timer.Elapsed += Tick;
         timer.Start(); 
-
     }
 
     private void GameOver()
