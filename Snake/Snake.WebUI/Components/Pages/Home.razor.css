@@ -9,3 +9,9 @@
     width: 20px; 
     height: 20px; 
 }
+
+.game
+{
+    height: 100vh;
+    outline: none;
+}
