@@ -3,6 +3,7 @@
 @using Snake.WebUI.Services
 
 <PageTitle>Snake</PageTitle>
+<div @onkeydown="inputReader.HandleKeyDown">
     <div>
         <button @onclick="game.Start">Start</button>
     </div>
@@ -19,6 +20,7 @@
             }
         </div>
     }
+</div>
 
 @code {
     private Game game = null!;
