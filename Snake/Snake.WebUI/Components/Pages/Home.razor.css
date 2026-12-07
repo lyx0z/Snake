@@ -1,0 +1,17 @@
+.board 
+{
+    display: grid; 
+    grid-template-columns: repeat(16, 20px); 
+    gap: 1px; 
+}
+.cell  
+{ 
+    width: 20px; 
+    height: 20px; 
+}
+
+.game
+{
+    height: 100vh;
+    outline: none;
+}

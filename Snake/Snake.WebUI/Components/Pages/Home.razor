@@ -1,0 +1,41 @@
+@page "/"
+@using Snake.Core
+@using Snake.WebUI.Services
+
+<PageTitle>Snake</PageTitle>
+<div class="game" tabindex="0" @onkeydown="inputReader.HandleKeyDown">
+    <div>
+        <button @onclick="game.Start">Start</button>
+    </div>
+
+    @if (webPrint.Colors.GetLength(0) != 0 && webPrint.Colors.GetLength(1) != 0)
+    {
+        <div class="board">
+            @for (var row = 0; row < webPrint.Colors.GetLength(0); row++)
+            {
+                for (var col = 0; col < webPrint.Colors.GetLength(1); col++)
+                {
+                    <div class="cell" style="background-color: @webPrint.Colors[row, col]"></div>
+                }
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private Game game = null!;
+    private WebPrint webPrint = null!;
+    private InputReader inputReader = null!;
+
+    protected override void OnInitialized()
+    {
+        webPrint = new WebPrint(this);
+        inputReader = new InputReader();
+        game = new Game(webPrint, inputReader);
+    }
+
+    public void NotifyBoardChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+}
