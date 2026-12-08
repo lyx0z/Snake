@@ -12,6 +12,7 @@ public class Game(IBoardPrinter boardPrinter, IInputReader inputReader)
 
     public void Start()
     {
+        timer?.Dispose();
         snake = new Snake();
         board = new Board(snake.GetPositions());
         direction = Direction.Right;
