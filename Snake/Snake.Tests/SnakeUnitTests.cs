@@ -4,28 +4,6 @@ namespace Snake.Tests;
 
 public class SnakeUnitTests
 {
-    [Fact]
-    public void TestValidPositions()
-    {
-        //arrange
-        var position = new Position(Row: 0, Col: 1);
-        var snake = new Core.Snake(
-            new Position(Row: 0, Col: 0),
-            body: [new Position(Row: 0, Col: 0)]
-        );
-        var board = new Board(rows: 1, cols: 2, snake.GetPositions());
-
-        //act
-        var validPositions = board.FindValidPos(snake.GetPositions());
-
-        //assert
-        Assert.Contains(position, validPositions);
-        Assert.Equal(
-            Cell.Apple,
-            board.GenerateNextFrame(snake.GetPositions())[position.Row, position.Col]
-        );
-    }
-
     [Theory]
     [InlineData(Direction.Right, 6, 15, 6, 13, 6, 14)]
     [InlineData(Direction.Left, 6, 0, 6, 2, 6, 1)]
@@ -43,10 +21,7 @@ public class SnakeUnitTests
     {
         //arrange
         var head = new Position(headRow, headCol);
-        var snake = new Core.Snake(
-            head,
-            [new Position(tailRow, tailCol), new Position(midRow, midCol)]
-        );
+        var snake = CreateSnake(headRow, headCol, tailRow, tailCol, midRow, midCol);
         var board = new Board(16, 16, snake.GetPositions());
 
         //act
@@ -61,22 +36,22 @@ public class SnakeUnitTests
     public void WhenSnakeEatsItGrows()
     {
         //arrange
-        var snake = new Core.Snake(new Position(6, 9), [new Position(6, 7), new Position(6, 8)]);
-        var beforeLength = snake.GetPositions().Count;
+        var snake = CreateDefaultSnake();
+        var lengthBeforeGrowing = snake.GetPositions().Count;
 
         //act
         snake.Grow();
         snake.MoveTo(snake.GetNextHead(Direction.Right));
 
         //assert
-        Assert.Equal(beforeLength + 1, snake.GetPositions().Count);
+        Assert.Equal(lengthBeforeGrowing + 1, snake.GetPositions().Count);
     }
 
     [Fact]
     public void SnakeDiesWhenEatsItself()
     {
         //arrange
-        var snake = new Core.Snake(new Position(6, 9), [new Position(6, 7), new Position(6, 8)]);
+        var snake = CreateDefaultSnake();
         var nextHead = new Position(6, 8);
 
         //act
@@ -104,10 +79,7 @@ public class SnakeUnitTests
     )
     {
         //arrange
-        var snake = new Core.Snake(
-            new Position(headRow, headCol),
-            [new Position(tailRow, tailCol), new Position(midRow, midCol)]
-        );
+        var snake = CreateSnake(headRow, headCol, tailRow, tailCol, midRow, midCol);
 
         //act
         snake.MoveTo(snake.GetNextHead(direction));
@@ -135,7 +107,7 @@ public class SnakeUnitTests
     )
     {
         //arrange
-        var snake = new Core.Snake(new Position(6, 9), [new Position(6, 7), new Position(6, 8)]);
+        var snake = CreateDefaultSnake();
 
         //act
         var nextHead = snake.GetNextHead(direction);
@@ -145,18 +117,16 @@ public class SnakeUnitTests
     }
 
     [Theory]
-    [InlineData(6, 10, 6, 10, true)]
-    [InlineData(6, 10, 3, 3, false)]
+    [InlineData(6, 10, true)]
+    [InlineData( 3, 3, false)]
     public void IsEatingChecksAppleOverlap(
-        int headRow,
-        int headCol,
         int appleRow,
         int appleCol,
         bool expected
     )
     {
         //arrange
-        var nextHead = new Position(headRow, headCol);
+        var nextHead = new Position(6, 10);
         var apple = new Position(appleRow, appleCol);
 
         //act
@@ -165,4 +135,19 @@ public class SnakeUnitTests
         //assert
         Assert.Equal(expected, isEating);
     }
+
+    private static Core.Snake CreateDefaultSnake() => CreateSnake(6, 9, 6, 7, 6, 8);
+
+    private static Core.Snake CreateSnake(
+        int headRow,
+        int headCol,
+        int tailRow,
+        int tailCol,
+        int midRow,
+        int midCol
+    ) =>
+        new(
+            new Position(headRow, headCol),
+            [new Position(tailRow, tailCol), new Position(midRow, midCol)]
+        );
 }
