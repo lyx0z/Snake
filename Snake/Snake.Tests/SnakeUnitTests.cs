@@ -118,12 +118,8 @@ public class SnakeUnitTests
 
     [Theory]
     [InlineData(6, 10, true)]
-    [InlineData( 3, 3, false)]
-    public void IsEatingChecksAppleOverlap(
-        int appleRow,
-        int appleCol,
-        bool expected
-    )
+    [InlineData(3, 3, false)]
+    public void IsEatingChecksAppleOverlap(int appleRow, int appleCol, bool expected)
     {
         //arrange
         var nextHead = new Position(6, 10);
@@ -145,7 +141,7 @@ public class SnakeUnitTests
         int midCol = 8
     )
     {
-       return new Core.Snake(
+        return new Core.Snake(
             new Position(headRow, headCol),
             [new Position(tailRow, tailCol), new Position(midRow, midCol)]
         );
