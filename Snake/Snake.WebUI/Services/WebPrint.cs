@@ -5,7 +5,7 @@ namespace Snake.WebUI.Services;
 
 public class WebPrint(Home home) : IBoardPrinter
 {
-    public string[,] Colors  = new string[0, 0];
+    public string[,] Colors = new string[0, 0];
 
     public void Print(Cell[,] board)
     {
@@ -21,7 +21,6 @@ public class WebPrint(Home home) : IBoardPrinter
 
         Colors = nextColors;
         home.NotifyBoardChanged();
-
     }
 
     private static string ChooseColor(Cell cell) =>
@@ -33,7 +32,5 @@ public class WebPrint(Home home) : IBoardPrinter
             _ => throw new ArgumentOutOfRangeException(nameof(cell), cell, null),
         };
 
-    public void PrintGameOver()
-    {
-    }
+    public void PrintGameOver() { }
 }

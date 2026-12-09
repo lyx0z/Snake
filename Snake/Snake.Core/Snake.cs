@@ -1,9 +1,7 @@
 ﻿namespace Snake.Core;
 
-public class Snake
+public class Snake(Position head, List<Position> body)
 {
-    private Position head = new(6, 7);
-    private List<Position> body = [new(6, 5), new(6, 6)];
     private bool shouldGrow;
 
     public IReadOnlyList<Position> GetPositions()
