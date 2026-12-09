@@ -21,7 +21,7 @@ public class SnakeUnitTests
     {
         //arrange
         var head = new Position(headRow, headCol);
-        var snake = CreateSnake(headRow, headCol, tailRow, tailCol, midRow, midCol);
+        var snake = GetSnake(headRow, headCol, tailRow, tailCol, midRow, midCol);
         var board = new Board(16, 16, snake.GetPositions());
 
         //act
@@ -36,7 +36,7 @@ public class SnakeUnitTests
     public void WhenSnakeEatsItGrows()
     {
         //arrange
-        var snake = CreateDefaultSnake();
+        var snake = GetSnake();
         var lengthBeforeGrowing = snake.GetPositions().Count;
 
         //act
@@ -51,7 +51,7 @@ public class SnakeUnitTests
     public void SnakeDiesWhenEatsItself()
     {
         //arrange
-        var snake = CreateDefaultSnake();
+        var snake = GetSnake();
         var nextHead = new Position(6, 8);
 
         //act
@@ -79,7 +79,7 @@ public class SnakeUnitTests
     )
     {
         //arrange
-        var snake = CreateSnake(headRow, headCol, tailRow, tailCol, midRow, midCol);
+        var snake = GetSnake(headRow, headCol, tailRow, tailCol, midRow, midCol);
 
         //act
         snake.MoveTo(snake.GetNextHead(direction));
@@ -107,7 +107,7 @@ public class SnakeUnitTests
     )
     {
         //arrange
-        var snake = CreateDefaultSnake();
+        var snake = GetSnake();
 
         //act
         var nextHead = snake.GetNextHead(direction);
@@ -136,18 +136,18 @@ public class SnakeUnitTests
         Assert.Equal(expected, isEating);
     }
 
-    private static Core.Snake CreateDefaultSnake() => CreateSnake(6, 9, 6, 7, 6, 8);
-
-    private static Core.Snake CreateSnake(
-        int headRow,
-        int headCol,
-        int tailRow,
-        int tailCol,
-        int midRow,
-        int midCol
-    ) =>
-        new(
+    private static Core.Snake GetSnake(
+        int headRow = 6,
+        int headCol = 9,
+        int tailRow = 6,
+        int tailCol = 7,
+        int midRow = 6,
+        int midCol = 8
+    )
+    {
+       return new Core.Snake(
             new Position(headRow, headCol),
             [new Position(tailRow, tailCol), new Position(midRow, midCol)]
         );
+    }
 }
