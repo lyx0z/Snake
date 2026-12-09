@@ -2,7 +2,12 @@
 
 using System.Timers;
 
-public class Game(IBoardPrinter boardPrinter, IInputReader inputReader, int rows = 16, int cols = 16)
+public class Game(
+    IBoardPrinter boardPrinter,
+    IInputReader inputReader,
+    int rows = 16,
+    int cols = 16
+)
 {
     private Direction direction = Direction.Right;
     private bool running = true;
@@ -13,14 +18,13 @@ public class Game(IBoardPrinter boardPrinter, IInputReader inputReader, int rows
     public void Start()
     {
         timer?.Dispose();
-        snake = new Snake(new Position(6, 9),
-            [new Position(6, 7), new Position(6, 8)]);
+        snake = new Snake(new Position(6, 9), [new Position(6, 7), new Position(6, 8)]);
         board = new Board(rows, cols, snake.GetPositions());
         direction = Direction.Right;
 
         timer = new Timer(400);
         timer.Elapsed += Tick;
-        timer.Start(); 
+        timer.Start();
     }
 
     private void GameOver()
