@@ -2,21 +2,24 @@
 
 public class Board
 {
-    private readonly Cell[,] board = new Cell[16, 16];
     private readonly Random random = new();
+    private int Rows { get; }
+    private int Cols { get; }
     public Position applePosition { get; private set; }
 
-    public Board(IReadOnlyList<Position> snake)
+    public Board(int rows, int cols, IReadOnlyList<Position> snake)
     {
+        Rows = rows;
+        Cols = cols;
         SpawnApple(snake);
     }
 
-    private List<Position> FindValidPos(IReadOnlyList<Position> snake)
+    internal List<Position> FindValidPos(IReadOnlyList<Position> snake)
     {
         var validPositions = new List<Position>();
-        for (var row = 0; row < board.GetLength(0); row++)
+        for (var row = 0; row < Rows; row++)
         {
-            for (var col = 0; col < board.GetLength(1); col++)
+            for (var col = 0; col < Cols; col++)
             {
                 var position = new Position(row, col);
                 if (!snake.Contains(position))
@@ -41,15 +44,15 @@ public class Board
 
     public bool IsOutOfBounds(Position nextHead)
     {
-        var isRowInside = nextHead.Row >= 0 && nextHead.Row < board.GetLength(0);
-        var isColInside = nextHead.Col >= 0 && nextHead.Col < board.GetLength(1);
+        var isRowInside = nextHead.Row >= 0 && nextHead.Row < Rows;
+        var isColInside = nextHead.Col >= 0 && nextHead.Col < Cols;
 
         return !isRowInside || !isColInside;
     }
 
     public Cell[,] GenerateNextFrame(IReadOnlyList<Position> snake)
     {
-        var nextBoard = new Cell[16, 16];
+        var nextBoard = new Cell[Rows, Cols];
         nextBoard[applePosition.Row, applePosition.Col] = Cell.Apple;
         foreach (var part in snake)
         {

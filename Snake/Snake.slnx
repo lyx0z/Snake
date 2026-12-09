@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Snake.ConsoleUI/Snake.ConsoleUI.csproj" />
   <Project Path="Snake.Core/Snake.Core.csproj" />
+  <Project Path="Snake.Tests/Snake.Tests.csproj" />
   <Project Path="Snake.WebUI/Snake.WebUI.csproj" />
 </Solution>
