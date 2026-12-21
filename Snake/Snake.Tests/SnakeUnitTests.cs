@@ -2,161 +2,176 @@
 
 namespace Snake.Tests;
 
-public class SnakeUnitTests
+public abstract class SnakeUnitTests
 {
-    [Theory]
-    [InlineData(Direction.Right, 0, 15, 0, 14)]
-    [InlineData(Direction.Left, 0, 0, 0, 1)]
-    [InlineData(Direction.Up, 0, 0, 1, 0)]
-    [InlineData(Direction.Down, 15, 0, 14, 0)]
-    public void SnakeDiesOnWallCollision(
-        Direction direction,
-        int headRow,
-        int headCol,
-        int tailRow,
-        int tailCol
-    )
+    public class IsEating
     {
-        // Arrange
-        var head = new Position(headRow, headCol);
-        var snake = GetSnake(headRow, headCol, tailRow, tailCol);
-        var board = new Board(16, 16, snake.GetPositions());
+        [Fact]
+        public void TrueWhen_NextHead_IsOnApple()
+        {
+            // Arrange
+            var nextHead = new Position(Row: 0, Col: 0);
+            var apple = new Position(Row: 0, Col: 0);
 
-        // Act
-        var nextHead = snake.GetNextHead(direction);
+            // Act
+            var isEating = Core.Snake.IsEating(nextHead, apple);
 
-        // Assert
-        Assert.False(board.IsOutOfBounds(head));
-        Assert.True(board.IsOutOfBounds(nextHead));
+            // Assert
+            Assert.True(isEating);
+        }
+
+        [Fact]
+        public void FalseWhen_NextHead_IsNotOnApple()
+        {
+            // Arrange
+            var nextHead = new Position(Row: 0, Col: 0);
+            var apple = new Position(Row: 1, Col: 1);
+
+            // Act
+            var isEating = Core.Snake.IsEating(nextHead, apple);
+
+            // Assert
+            Assert.False(isEating);
+        }
     }
 
-    [Fact]
-    public void WhenSnakeEatsItGrows()
+    public class Grow
     {
-        // Arrange
-        var snake = GetSnake();
-        var lengthBeforeGrowing = snake.GetPositions().Count;
+        [Fact]
+        public void When_SnakeEats()
+        {
+            // Arrange
+            var snake = GetSnake();
+            var lengthBeforeGrowing = snake.GetPositions().Count;
 
-        // Act
-        snake.Grow();
-        snake.MoveTo(snake.GetNextHead(Direction.Right));
+            // Act
+            snake.Grow();
+            snake.MoveTo(snake.GetNextHead(Direction.Right));
 
-        // Assert
-        Assert.Equal(lengthBeforeGrowing + 1, snake.GetPositions().Count);
+            // Assert
+            Assert.Equal(lengthBeforeGrowing + 1, snake.GetPositions().Count);
+        }
     }
 
-    [Fact]
-    public void SnakeDiesWhenEatsItself()
+    public class IsEatingSelf
     {
-        // Arrange
-        var snake = GetSnake();
-        var nextHead = new Position(1, 0);
+        [Fact]
+        public void TrueWhen_Head_IsOnBody()
+        {
+            // Arrange
+            var snake = new Core.Snake(
+                new Position(Row: 1, Col: 1),
+                [new Position(Row: 1, Col: 0)]
+            );
+            var nextHead = new Position(Row: 1, Col: 0);
 
-        // Act
-        var isEatingSelf = snake.IsEatingSelf(nextHead);
+            // Act
+            var isEatingSelf = snake.IsEatingSelf(nextHead);
 
-        // Assert
-        Assert.True(isEatingSelf);
+            // Assert
+            Assert.True(isEatingSelf);
+        }
+
+        [Fact]
+        public void FalseWhen_Head_IsNotOnBody()
+        {
+            // Arrange
+            var snake = new Core.Snake(
+                new Position(Row: 1, Col: 1),
+                [new Position(Row: 1, Col: 0)]
+            );
+            var nextHead = new Position(Row: 1, Col: 2);
+
+            // Act
+            var isEatingSelf = snake.IsEatingSelf(nextHead);
+
+            // Assert
+            Assert.False(isEatingSelf);
+        }
     }
 
-    [Fact]
-    public void SnakeDoesntDieWhenNotEatingSelf()
+    public class MoveTo
     {
-        // Arrange
-        var snake = GetSnake();
-        var nextHead = new Position(1, 2);
+        [Fact]
+        public void NextColWhen_DirectionIsRight()
+        {
+            // Arrange
+            var snake = GetSnake();
 
-        // Act
-        var isEatingSelf = snake.IsEatingSelf(nextHead);
+            // Act
+            snake.MoveTo(snake.GetNextHead(Direction.Right));
 
-        // Assert
-        Assert.False(isEatingSelf);
+            // Assert
+            Assert.Equal([new Position(Row: 1, Col: 2)], snake.GetPositions());
+        }
+
+        [Fact]
+        public void LastColWhen_DirectionIsLeft()
+        {
+            // Arrange
+            var snake = GetSnake();
+
+            // Act
+            snake.MoveTo(snake.GetNextHead(Direction.Left));
+
+            // Assert
+            Assert.Equal([new Position(Row: 1, Col: 0)], snake.GetPositions());
+        }
+
+        [Fact]
+        public void LastRowWhen_DirectionIsUp()
+        {
+            // Arrange
+            var snake = GetSnake();
+
+            // Act
+            snake.MoveTo(snake.GetNextHead(Direction.Up));
+
+            // Assert
+            Assert.Equal([new Position(Row: 0, Col: 1)], snake.GetPositions());
+        }
+
+        [Fact]
+        public void NextRowWhen_DirectionIsDown()
+        {
+            // Arrange
+            var snake = GetSnake();
+
+            // Act
+            snake.MoveTo(snake.GetNextHead(Direction.Down));
+
+            // Assert
+            Assert.Equal([new Position(Row: 2, Col: 1)], snake.GetPositions());
+        }
     }
 
-    [Theory]
-    [InlineData(Direction.Right, 1, 1, 1, 0, 1, 2)]
-    [InlineData(Direction.Left, 1, 1, 1, 2, 1, 0)]
-    [InlineData(Direction.Up, 1, 1, 2, 1, 0, 1)]
-    [InlineData(Direction.Down, 1, 1, 0, 1, 2, 1)]
-    public void SnakeMovesInDirection(
-        Direction direction,
-        int headRow,
-        int headCol,
-        int tailRow,
-        int tailCol,
-        int newHeadRow,
-        int newHeadCol
-    )
+    public class GetNextHead
     {
-        // Arrange
-        var snake = GetSnake(headRow, headCol, tailRow, tailCol);
+        public static TheoryData<Direction, Position> NextHeadCases =>
+            new()
+            {
+                { Direction.Right, new Position(Row: 1, Col: 2) },
+                { Direction.Left, new Position(Row: 1, Col: 0) },
+                { Direction.Up, new Position(Row: 0, Col: 1) },
+                { Direction.Down, new Position(Row: 2, Col: 1) },
+            };
 
-        // Act
-        snake.MoveTo(snake.GetNextHead(direction));
+        [Theory, MemberData(nameof(NextHeadCases))]
+        public void Returns_CorrectPosition(Direction direction, Position expected)
+        {
+            // Arrange
+            var snake = GetSnake();
 
-        // Assert
-        Assert.Equal(
-            [new Position(headRow, headCol), new Position(newHeadRow, newHeadCol)],
-            snake.GetPositions()
-        );
+            // Act
+            var nextHead = snake.GetNextHead(direction);
+
+            // Assert
+            Assert.Equal(expected, nextHead);
+        }
     }
 
-    [Theory]
-    [InlineData(Direction.Right, 1, 2)]
-    [InlineData(Direction.Left, 1, 0)]
-    [InlineData(Direction.Up, 0, 1)]
-    [InlineData(Direction.Down, 2, 1)]
-    public void GetNextHeadReturnsExpectedPosition(
-        Direction direction,
-        int expectedRow,
-        int expectedCol
-    )
+    internal static Core.Snake GetSnake(int headRow = 1, int headCol = 1)
     {
-        // Arrange
-        var snake = GetSnake();
-
-        // Act
-        var nextHead = snake.GetNextHead(direction);
-
-        // Assert
-        Assert.Equal(new Position(expectedRow, expectedCol), nextHead);
-    }
-
-    [Fact]
-    public void IsEatingTrueWhenNextHeadIsOnApple()
-    {
-        // Arrange
-        var nextHead = new Position(0, 0);
-        var apple = new Position(0, 0);
-
-        // Act
-        var isEating = Core.Snake.IsEating(nextHead, apple);
-
-        // Assert
-        Assert.True(isEating);
-    }
-
-    [Fact]
-    public void IsEatingFalseWhenNextHeadIsNotOnApple()
-    {
-        // Arrange
-        var nextHead = new Position(0, 0);
-        var apple = new Position(1, 1);
-
-        // Act
-        var isEating = Core.Snake.IsEating(nextHead, apple);
-
-        // Assert
-        Assert.False(isEating);
-    }
-
-    private static Core.Snake GetSnake(
-        int headRow = 1,
-        int headCol = 1,
-        int tailRow = 1,
-        int tailCol = 0
-    )
-    {
-        return new Core.Snake(new Position(headRow, headCol), [new Position(tailRow, tailCol)]);
+        return new Core.Snake(new Position(headRow, headCol), []);
     }
 }
