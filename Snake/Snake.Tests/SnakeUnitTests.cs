@@ -5,23 +5,21 @@ namespace Snake.Tests;
 public class SnakeUnitTests
 {
     [Theory]
-    [InlineData(Direction.Right, 6, 15, 6, 13, 6, 14)]
-    [InlineData(Direction.Left, 6, 0, 6, 2, 6, 1)]
-    [InlineData(Direction.Up, 0, 8, 2, 8, 1, 8)]
-    [InlineData(Direction.Down, 15, 8, 13, 8, 14, 8)]
+    [InlineData(Direction.Right, 0, 15, 0, 14)]
+    [InlineData(Direction.Left, 0, 0, 0, 1)]
+    [InlineData(Direction.Up, 0, 0, 1, 0)]
+    [InlineData(Direction.Down, 15, 0, 14, 0)]
     public void SnakeDiesOnWallCollision(
         Direction direction,
         int headRow,
         int headCol,
         int tailRow,
-        int tailCol,
-        int midRow,
-        int midCol
+        int tailCol
     )
     {
         //arrange
         var head = new Position(headRow, headCol);
-        var snake = GetSnake(headRow, headCol, tailRow, tailCol, midRow, midCol);
+        var snake = GetSnake(headRow, headCol, tailRow, tailCol);
         var board = new Board(16, 16, snake.GetPositions());
 
         //act
@@ -52,7 +50,7 @@ public class SnakeUnitTests
     {
         //arrange
         var snake = GetSnake();
-        var nextHead = new Position(6, 8);
+        var nextHead = new Position(0, 0);
 
         //act
         var isEatingSelf = snake.IsEatingSelf(nextHead);
@@ -62,24 +60,22 @@ public class SnakeUnitTests
     }
 
     [Theory]
-    [InlineData(Direction.Right, 6, 9, 6, 7, 6, 8, 6, 10)]
-    [InlineData(Direction.Left, 6, 7, 6, 9, 6, 8, 6, 6)]
-    [InlineData(Direction.Up, 5, 8, 7, 8, 6, 8, 4, 8)]
-    [InlineData(Direction.Down, 7, 8, 5, 8, 6, 8, 8, 8)]
+    [InlineData(Direction.Right, 6, 9, 6, 7, 6, 8)]
+    [InlineData(Direction.Left, 6, 7, 6, 9, 6, 8)]
+    [InlineData(Direction.Up, 5, 8, 7, 8, 6, 8)]
+    [InlineData(Direction.Down, 7, 8, 5, 8, 6, 8)]
     public void SnakeMovesInDirection(
         Direction direction,
         int headRow,
         int headCol,
         int tailRow,
         int tailCol,
-        int midRow,
-        int midCol,
         int newHeadRow,
         int newHeadCol
     )
     {
         //arrange
-        var snake = GetSnake(headRow, headCol, tailRow, tailCol, midRow, midCol);
+        var snake = GetSnake(headRow, headCol, tailRow, tailCol);
 
         //act
         snake.MoveTo(snake.GetNextHead(direction));
@@ -87,7 +83,6 @@ public class SnakeUnitTests
         //assert
         Assert.Equal(
             [
-                new Position(midRow, midCol),
                 new Position(headRow, headCol),
                 new Position(newHeadRow, newHeadCol),
             ],
@@ -133,17 +128,15 @@ public class SnakeUnitTests
     }
 
     private static Core.Snake GetSnake(
-        int headRow = 6,
-        int headCol = 9,
-        int tailRow = 6,
-        int tailCol = 7,
-        int midRow = 6,
-        int midCol = 8
+        int headRow = 0,
+        int headCol = 1,
+        int tailRow = 0,
+        int tailCol = 0
     )
     {
         return new Core.Snake(
             new Position(headRow, headCol),
-            [new Position(tailRow, tailCol), new Position(midRow, midCol)]
+            [new Position(tailRow, tailCol)]
         );
     }
 }
