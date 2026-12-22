@@ -6,8 +6,8 @@ public class Board(int row, int col)
 
     public Cell[,] GetBoard() => board;
 
-    public void SetCell(int row, int col, Cell cell)
+    public void SetCell(Position position, Cell cell)
     {
-        board[row, col] = cell;
+        board[position.Row, position.Col] = cell;
     }
 }

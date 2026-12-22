@@ -27,8 +27,9 @@ public abstract class BoardTests
         public void UpdatesCell()
         {
             var board = new Board(1, 1);
+            var snake = new Position(0, 0);
             
-            board.SetCell(0, 0, Cell.Snake);
+            board.SetCell(snake, Cell.Snake);
             
             Assert.Equal(Cell.Snake, board.GetBoard()[0, 0]);
         }
@@ -37,8 +38,9 @@ public abstract class BoardTests
         public void UpdatesCorrectCellInUnevenBoard()
         {
             var board = new Board(row: 2, col: 3);
+            var snake = new Position(1, 2);
 
-            board.SetCell(row: 1, col: 2, Cell.Snake);
+            board.SetCell(snake, Cell.Snake);
 
             Assert.Equal(Cell.Snake, board.GetBoard()[1,2]);
             Assert.Equal(Cell.Empty, board.GetBoard()[0,0]);

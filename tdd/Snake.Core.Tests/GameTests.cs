@@ -13,4 +13,17 @@ public abstract class GameTests
             Assert.Equal(Cell.Snake, board.GetBoard()[0, 1]);
         }
     }
+    public class Move
+    {
+        [Fact]
+        public void SnakeMovesToNextColumn()
+        {
+            var board = new Board(1, 2);
+            var game = new Game(board, start: new Position(0, 0));
+
+            game.Move();
+
+            Assert.Equal(Cell.Snake, board.GetBoard()[0, 1]);
+        }
+    }
 }
